@@ -17,9 +17,9 @@ class ObstacleAvoidanceNode(Node):
     def scan_callback(self, msg):
         # Very simple obstacle avoidance logic
         # Check front sector for obstacles
-        # msg.ranges has 360 elements (0 to 359 degrees)
-        # 0 is straight ahead. We check -30 to +30 degrees.
-        front_ranges = msg.ranges[330:359] + msg.ranges[0:30]
+        # msg.ranges has 360 elements (from -180 to +180 degrees)
+        # Index 180 is straight ahead. We check indices 150 to 210 (a 60-degree cone in front).
+        front_ranges = msg.ranges[150:210]
         
         # Filter out inf or nan values
         valid_ranges = [r for r in front_ranges if r > 0.0 and r < float('inf')]
